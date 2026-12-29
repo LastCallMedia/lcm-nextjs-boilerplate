@@ -158,11 +158,13 @@ export default async function globalSetup(config: FullConfig) {
       }
 
       emailLink = await page.evaluate((html) => {
-      const document = new DOMParser().parseFromString(html, "text/html");
+        const document = new DOMParser().parseFromString(html, "text/html");
 
-      return document
-        .querySelector("a[href*='auth/callback/nodemailer']")
-        ?.getAttribute("href") ?? undefined;
+        return (
+          document
+            .querySelector("a[href*='auth/callback/nodemailer']")
+            ?.getAttribute("href") ?? undefined
+        );
       }, html);
     } catch (cause) {
       console.error(`❌ Failed to send or read magic link for ${TEST_EMAIL}`);
