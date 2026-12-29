@@ -1,5 +1,4 @@
 import { chromium, expect, type FullConfig } from "@playwright/test";
-import { load as cheerioLoad } from "cheerio";
 import { decodeMailHogBody } from "./utils/mailhog";
 
 // Extend global to include auth state
@@ -158,9 +157,13 @@ export default async function globalSetup(config: FullConfig) {
         throw new Error("Email HTML content is missing or invalid.");
       }
 
-      const $ = cheerioLoad(html);
+      emailLink = await page.evaluate((html) => {
+      const document = new DOMParser().parseFromString(html, "text/html");
 
-      emailLink = $("a[href*='auth/callback/nodemailer']").attr("href");
+      return document
+        .querySelector("a[href*='auth/callback/nodemailer']")
+        ?.getAttribute("href") ?? undefined;
+      }, html);
     } catch (cause) {
       console.error(`❌ Failed to send or read magic link for ${TEST_EMAIL}`);
       console.error("Current URL:", page.url());

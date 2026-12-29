@@ -136,7 +136,6 @@
     "@types/react-dom": "^19.3.0",
     "@types/swagger-ui-react": "^5.18.0",
     "axe-core": "^4.14.1",
-    "cheerio": "^1.2.0",
     "eslint": "^10.17.0",
     "eslint-config-prettier": "^10.2.0",
     "jest": "^30.5.2",
@@ -193,7 +192,13 @@
       "argparse@<2.0.0": "2.0.1",
       "glob@>=9.0.0 <14.0.6": "14.0.8",
       "minimatch@>=7.0.0 <11.0.10": "11.0.11",
-      "effect@<3.22.1": "3.22.6"
+      "effect@<3.22.1": "3.22.6",
+      "parse5@>=7.0.0 <8.1.1": "8.1.1",
+      "css-what@<8.1.0": "8.1.0",
+      "es-toolkit@>=1.26.0 <1.53.1": "1.53.1",
+      "axios@>=1.0.0 <1.22.0": "1.22.0",
+      "html-to-text>htmlparser2": "12.0.0",
+      "htmlparser2>domutils": "4.1.2"
     }
   }
 }
