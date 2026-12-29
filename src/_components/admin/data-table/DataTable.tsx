@@ -1,6 +1,6 @@
 "use client";
 
-import * as React from "react";
+import type * as React from "react";
 import { Button } from "~/_components/ui/button";
 import {
   Table,
