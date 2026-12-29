@@ -1,4 +1,4 @@
-import React from "react";
+import type React from "react";
 import { Loader2 } from "lucide-react";
 import { useInfiniteScroll } from "~/hooks/use-infinite-scroll";
 

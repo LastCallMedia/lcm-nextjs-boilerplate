@@ -18,7 +18,7 @@ import {
 import { signOut, useSession } from "next-auth/react";
 import Image from "next/image";
 import Link from "next/link";
-import React from "react";
+import type React from "react";
 import { FormattedMessage } from "react-intl";
 import { GoogleSignInButton } from "~/_components/auth/google-sign-in-button";
 import { LanguageSwitcher } from "~/_components/i18n";
